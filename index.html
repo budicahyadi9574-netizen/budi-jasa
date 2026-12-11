@@ -189,6 +189,39 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
 .compare th,.compare td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
 .compare th{background:var(--surface-2);color:var(--brown)}
 @media(max-width:640px){.compare thead{display:none}.compare tr{display:block;padding:10px 0}.compare td{display:block;border:none;padding:6px 16px}.compare td:first-child{font-weight:800}}
+/* formulir brief / pemesanan */
+.brief-form{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+@media(max-width:640px){.brief-form{padding:22px 18px}}
+.brief-form .form-group-title{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);margin:26px 0 14px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.brief-form .form-group-title:first-child{margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:700;color:var(--ink)}
+.field label .req{color:#c0392b}
+.field .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.field input[type="text"],.field input[type="tel"],.field input[type="url"],.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;appearance:none}
+.field textarea{min-height:96px;resize:vertical;line-height:1.55}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a5230' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(95,143,110,.25)}
+.field input.invalid,.field select.invalid{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.18)}
+.chip-checks{display:flex;flex-wrap:wrap;gap:8px}
+.chip-check{position:relative}
+.chip-check input{position:absolute;opacity:0;width:1px;height:1px}
+.chip-check span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.chip-check input:checked+span{background:var(--forest);color:#fdf6dd;border-color:var(--forest)}
+.chip-check input:focus-visible+span{outline:3px solid rgba(95,143,110,.5);outline-offset:2px}
+.form-error{display:none;background:#fdecea;color:#8e2418;border:1px solid #f2b8b0;border-radius:14px;padding:12px 16px;font-size:14px;margin-top:20px}
+@media(prefers-color-scheme:dark){.form-error{background:#3d1d18;color:#ffb4a6;border-color:#6e332a}}
+.form-error.show{display:block}
+.app-fields{margin-top:16px;background:var(--bg);border:1.5px dashed var(--sage);border-radius:18px;padding:20px}
+.app-fields .form-group-title{margin-top:0!important}
+.app-fields .form-grid{margin-top:4px}
+.radio-checks{display:flex;flex-wrap:wrap;gap:8px}
+.brief-submit{margin-top:22px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.brief-submit .btn{width:100%;font-size:16px;padding:15px 24px}
+.brief-submit p{margin:0;text-align:center;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -197,7 +230,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
   <div class="wrap nav-in">
     <a class="brand" href="#"><span class="brand-dot">❀</span> Budi · Jasa Website</a>
     <nav class="nav-links" aria-label="Menu">
-      <a href="#layanan">Layanan</a><a href="#portofolio">Portofolio</a><a href="#harga">Harga</a><a href="#cara-order">Cara Order</a><a href="#faq">FAQ</a>
+      <a href="#layanan">Layanan</a><a href="#portofolio">Portofolio</a><a href="#harga">Harga</a><a href="#cara-order">Cara Order</a><a href="#pemesanan">Formulir</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-wa nav-cta" href="https://wa.me/6281212920431?text=Halo%20Budi%2C%20saya%20mau%20konsultasi%20pembuatan%20website" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
   </div>
@@ -458,6 +491,184 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
   </div>
 </section>
 
+<!-- FORMULIR PEMESANAN -->
+<section id="pemesanan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Formulir Pemesanan</div>
+      <h2>Formulir Pemesanan — Isi Dulu, Baru Kami Kerjakan</h2>
+      <p>Formulir ini untuk pemesanan <b>landing page, website usaha, maupun aplikasi</b>. Isi brief di bawah ini selengkap yang kamu bisa — kalau kamu memilih Aplikasi, akan muncul pertanyaan khusus aplikasi (platform, fitur, login, dan pembayaran). Begitu tombol <b>Kirim via WhatsApp</b> ditekan, semua jawabanmu dirangkai jadi satu pesan rapi dan terkirim ke WhatsApp Admin Budi Jaing (0812-1292-0431) — tidak perlu mengetik ulang.</p>
+    </div>
+
+    <form id="brief-form" class="brief-form" novalidate>
+      <div class="form-group-title">Data Kamu &amp; Usahamu</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-nama">1. Nama kamu <span class="req">*</span></label>
+          <input type="text" id="f-nama" name="nama" placeholder="Contoh: Sari Wulandari" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-wa">12. Nomor WhatsApp kamu <span class="req">*</span> <span class="hint">— untuk dihubungi balik</span></label>
+          <input type="tel" id="f-wa" name="wa" placeholder="Contoh: 0812xxxxxxxx" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field full">
+          <label for="f-bisnis">2. Nama bisnis / usaha &amp; bidangnya</label>
+          <input type="text" id="f-bisnis" name="bisnis" placeholder="Contoh: Dapur Sari — jualan daster &amp; gamis online">
+        </div>
+        <div class="field full">
+          <label for="f-deskripsi">11. Deskripsi singkat usaha</label>
+          <textarea id="f-deskripsi" name="deskripsi" placeholder="Ceritakan singkat usahamu: jualan apa, keunggulannya apa, target pembelinya siapa…"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-alamat">Alamat usaha</label>
+          <input type="text" id="f-alamat" name="alamat" placeholder="Contoh: Jl. Raya Serang No. 10, Kota Serang">
+        </div>
+        <div class="field">
+          <label for="f-jambuka">Jam buka</label>
+          <input type="text" id="f-jambuka" name="jambuka" placeholder="Contoh: Senin–Sabtu, 08.00–20.00 WIB">
+        </div>
+        <div class="field full">
+          <label for="f-sosmed">13. Instagram / Facebook / TikTok <span class="hint">(kalau ada)</span></label>
+          <input type="text" id="f-sosmed" name="sosmed" placeholder="Contoh: IG @dapursari, TikTok @dapursari.id">
+        </div>
+      </div>
+
+      <div class="form-group-title">Website yang Diinginkan</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-jenis">3. Jenis website yang diinginkan</label>
+          <select id="f-jenis" name="jenis">
+            <option value="Landing Page">Landing Page</option>
+            <option value="Website Usaha">Website Usaha</option>
+            <option value="Aplikasi Custom">Aplikasi</option>
+            <option value="Belum tahu — minta saran">Belum tahu — minta saran</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-paket">5. Paket yang dipilih</label>
+          <select id="f-paket" name="paket">
+            <option value="Paket 1 — Pembuatan Saja (Rp750.000)">Paket 1 — Pembuatan Saja (Rp750.000)</option>
+            <option value="Paket 2 — Terima Beres (Rp1.250.000, termasuk domain .com + hosting 1 tahun)">Paket 2 — Terima Beres (Rp1.250.000)</option>
+            <option value="Paket Website Usaha (Rp1,5 juta)">Paket Website Usaha (Rp1,5 juta)</option>
+            <option value="Paket Aplikasi / Custom (mulai Rp5 juta)">Paket Aplikasi / Custom (mulai Rp5 juta)</option>
+            <option value="Belum memutuskan — konsultasi dulu">Belum memutuskan — konsultasi dulu</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>4. Tujuan website <span class="hint">— boleh pilih lebih dari satu</span></label>
+          <div class="chip-checks" id="f-tujuan">
+            <label class="chip-check"><input type="checkbox" name="tujuan" value="Jualan / terima order"><span>Jualan / terima order</span></label>
+            <label class="chip-check"><input type="checkbox" name="tujuan" value="Katalog produk"><span>Katalog produk</span></label>
+            <label class="chip-check"><input type="checkbox" name="tujuan" value="Company profile"><span>Company profile</span></label>
+            <label class="chip-check"><input type="checkbox" name="tujuan" value="Landing page iklan"><span>Landing page iklan</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-order">14. Cara pemesanan di websitemu nanti</label>
+          <select id="f-order" name="order">
+            <option value="Via WhatsApp saja">Via WhatsApp saja</option>
+            <option value="Mau ada keranjang / checkout">Mau ada keranjang / checkout</option>
+            <option value="Belum tahu — minta saran">Belum tahu — minta saran</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-domain-status">6b. Sudah punya domain / hosting?</label>
+          <select id="f-domain-status" name="domain_status">
+            <option value="Belum punya domain & hosting">Belum punya domain &amp; hosting</option>
+            <option value="Sudah punya domain, belum hosting">Sudah punya domain, belum hosting</option>
+            <option value="Sudah punya domain & hosting">Sudah punya domain &amp; hosting</option>
+            <option value="Tidak tahu — minta dibantu">Tidak tahu — minta dibantu</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-domain">6a. Nama domain yang diinginkan <span class="hint">(kalau sudah ada gambaran)</span></label>
+          <input type="text" id="f-domain" name="domain" placeholder="Contoh: dapursari.com atau tokosari.id — kosongkan kalau belum ada">
+        </div>
+      </div>
+
+      <div class="app-fields" id="app-fields" hidden>
+        <div class="form-group-title">Khusus Aplikasi</div>
+        <div class="form-grid">
+          <div class="field full">
+            <label>Platform yang diinginkan</label>
+            <div class="radio-checks" id="f-platform">
+              <label class="chip-check"><input type="radio" name="platform" value="Android"><span>Android</span></label>
+              <label class="chip-check"><input type="radio" name="platform" value="iOS"><span>iOS</span></label>
+              <label class="chip-check"><input type="radio" name="platform" value="Keduanya (Android & iOS)" checked><span>Keduanya (Android &amp; iOS)</span></label>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Fitur utama aplikasi <span class="hint">— boleh pilih lebih dari satu</span></label>
+            <div class="chip-checks" id="f-fitur">
+              <label class="chip-check"><input type="checkbox" name="fitur" value="Katalog produk"><span>Katalog produk</span></label>
+              <label class="chip-check"><input type="checkbox" name="fitur" value="Kasir (POS)"><span>Kasir (POS)</span></label>
+              <label class="chip-check"><input type="checkbox" name="fitur" value="Booking / reservasi"><span>Booking / reservasi</span></label>
+              <label class="chip-check"><input type="checkbox" name="fitur" value="Chat"><span>Chat</span></label>
+              <label class="chip-check"><input type="checkbox" name="fitur" value="Pembayaran"><span>Pembayaran</span></label>
+              <label class="chip-check"><input type="checkbox" name="fitur" value="Notifikasi"><span>Notifikasi</span></label>
+              <label class="chip-check"><input type="checkbox" name="fitur" value="Lainnya (jelaskan di catatan)"><span>Lainnya</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-login">Apakah perlu login pengguna?</label>
+            <select id="f-login" name="login">
+              <option value="Ya, perlu login pengguna">Ya, perlu login pengguna</option>
+              <option value="Tidak perlu login">Tidak perlu login</option>
+              <option value="Belum tahu — minta saran">Belum tahu — minta saran</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-bayar">Apakah perlu pembayaran di dalam aplikasi?</label>
+            <select id="f-bayar" name="bayar">
+              <option value="Ya, perlu pembayaran di dalam aplikasi">Ya, perlu pembayaran di aplikasi</option>
+              <option value="Tidak perlu — pembayaran di luar aplikasi (mis. transfer / WhatsApp)">Tidak perlu — bayar di luar aplikasi</option>
+              <option value="Belum tahu — minta saran">Belum tahu — minta saran</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group-title">Desain &amp; Materi</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-warna">7. Warna kesukaan / warna brand</label>
+          <input type="text" id="f-warna" name="warna" placeholder="Contoh: hijau daun &amp; krem, atau pink pastel">
+        </div>
+        <div class="field">
+          <label for="f-contoh">8. Contoh website yang disukai <span class="hint">(link atau nama)</span></label>
+          <input type="text" id="f-contoh" name="contoh" placeholder="Contoh: tokopedia.com, atau nama websitenya">
+        </div>
+        <div class="field">
+          <label for="f-logo">9. Logo</label>
+          <select id="f-logo" name="logo">
+            <option value="Sudah ada logo">Sudah ada logo</option>
+            <option value="Belum ada — mau dibuatkan">Belum ada — mau dibuatkan</option>
+            <option value="Belum ada — tidak perlu dibuatkan dulu">Belum ada — tidak perlu dibuatkan dulu</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-foto">10. Foto produk / layanan &amp; daftar harga</label>
+          <select id="f-foto" name="foto">
+            <option value="Sudah siap (foto & harga lengkap)">Sudah siap (foto &amp; harga lengkap)</option>
+            <option value="Foto sudah ada, harga belum lengkap">Foto sudah ada, harga belum lengkap</option>
+            <option value="Belum siap — menyusul">Belum siap — menyusul</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-catatan">15. Catatan tambahan</label>
+          <textarea id="f-catatan" name="catatan" placeholder="Apa pun yang perlu kami tahu: deadline, fitur khusus, pertanyaan, dan lain-lain…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-error" id="form-error" role="alert"></div>
+      <div class="brief-submit">
+        <button class="btn btn-wa" type="submit">💬 Kirim via WhatsApp</button>
+        <p>Pesan terkirim ke Admin Budi Jaing — WhatsApp 0812-1292-0431. Pastikan aplikasi WhatsApp kamu aktif, ya.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" style="padding-top:0">
   <div class="wrap">
@@ -509,6 +720,99 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
       status.textContent='Paket dipilih: '+pack+' — klik tombol WhatsApp di bawah untuk langsung mengirim pesan paket ini.';
       wa.scrollIntoView({behavior:'smooth',block:'center'});
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('brief-form');
+  if(!form) return;
+  var err=document.getElementById('form-error');
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+  function dash(v){return v?v:'-';}
+
+  // Tampilkan pertanyaan khusus aplikasi hanya bila jenis = Aplikasi
+  var jenisSel=document.getElementById('f-jenis');
+  var appFields=document.getElementById('app-fields');
+  function toggleApp(){ appFields.hidden = jenisSel.value!=='Aplikasi Custom'; }
+  jenisSel.addEventListener('change',toggleApp);
+  toggleApp();
+
+  // Sinkronkan pilihan kartu paket di bagian Harga ke formulir
+  var packMap={
+    'Landing Page Hemat':{jenis:0,paket:0},
+    'Website Usaha':{jenis:1,paket:2},
+    'Aplikasi / Sistem Custom':{jenis:2,paket:3}
+  };
+  document.querySelectorAll('.pack-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pack=btn.closest('.pack').getAttribute('data-pack');
+      var m=packMap[pack];
+      if(m){
+        document.getElementById('f-jenis').selectedIndex=m.jenis;
+        document.getElementById('f-paket').selectedIndex=m.paket;
+        toggleApp();
+      }
+    });
+  });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nama=document.getElementById('f-nama');
+    var wa=document.getElementById('f-wa');
+    nama.classList.remove('invalid'); wa.classList.remove('invalid');
+    var missing=[];
+    if(!nama.value.trim()){missing.push('nama kamu');nama.classList.add('invalid');}
+    if(!wa.value.trim()){missing.push('nomor WhatsApp kamu');wa.classList.add('invalid');}
+    if(missing.length){
+      err.textContent='Mohon isi dulu: '+missing.join(' dan ')+', supaya kami bisa menghubungimu kembali.';
+      err.classList.add('show');
+      err.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    err.classList.remove('show');
+
+    var tujuan=[];
+    form.querySelectorAll('input[name="tujuan"]:checked').forEach(function(c){tujuan.push(c.value);});
+
+    var lines=[
+      'Halo Budi (Admin Budi Jaing), saya mau pesan pembuatan website. Berikut brief dari saya:',
+      '',
+      '*1. Nama:* '+nama.value.trim(),
+      '*2. Nama Bisnis/Usaha & Bidang:* '+dash(val('f-bisnis')),
+      '*3. Jenis Website:* '+val('f-jenis'),
+      '*4. Tujuan Website:* '+(tujuan.length?tujuan.join(', '):'-'),
+      '*5. Paket yang Dipilih:* '+val('f-paket'),
+      '*6. Domain yang Diinginkan:* '+dash(val('f-domain')),
+      '   *Status Domain/Hosting:* '+val('f-domain-status'),
+      '*7. Warna Kesukaan / Brand:* '+dash(val('f-warna')),
+      '*8. Contoh Website yang Disukai:* '+dash(val('f-contoh')),
+      '*9. Logo:* '+val('f-logo'),
+      '*10. Foto Produk/Layanan & Harga:* '+val('f-foto'),
+      '*11. Deskripsi Usaha:* '+dash(val('f-deskripsi')),
+      '   *Alamat:* '+dash(val('f-alamat')),
+      '   *Jam Buka:* '+dash(val('f-jambuka')),
+      '*12. Nomor WhatsApp Saya:* '+wa.value.trim(),
+      '*13. Media Sosial:* '+dash(val('f-sosmed')),
+      '*14. Cara Pemesanan yang Diinginkan:* '+val('f-order'),
+      '*15. Catatan Tambahan:* '+dash(val('f-catatan')),
+      '',
+      'Ditunggu info langkah berikutnya ya. Terima kasih!'
+    ];
+
+    if(val('f-jenis')==='Aplikasi Custom'){
+      var platformEl=form.querySelector('input[name="platform"]:checked');
+      var fitur=[];
+      form.querySelectorAll('input[name="fitur"]:checked').forEach(function(c){fitur.push(c.value);});
+      lines.splice(5,0,
+        '   *Platform Aplikasi:* '+(platformEl?platformEl.value:'-'),
+        '   *Fitur Utama Aplikasi:* '+(fitur.length?fitur.join(', '):'-'),
+        '   *Perlu Login Pengguna:* '+val('f-login'),
+        '   *Perlu Pembayaran di Dalam Aplikasi:* '+val('f-bayar')
+      );
+    }
+    var url='https://wa.me/6281212920431?text='+encodeURIComponent(lines.join('\n'));
+    window.open(url,'_blank','noopener');
   });
 })();
 </script>
