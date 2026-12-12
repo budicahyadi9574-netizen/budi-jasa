@@ -88,7 +88,8 @@ section{padding:64px 0}
 .sec-head p{color:var(--muted);margin:0;font-size:16px}
 .label{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);margin-bottom:10px}
 /* layanan */
-.services{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1150px){.services{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.services{grid-template-columns:1fr}}
 .svc{border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
 .svc .icon-badge{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;margin-bottom:16px;box-shadow:0 10px 20px rgba(0,0,0,.18)}
@@ -101,6 +102,9 @@ section{padding:64px 0}
 .svc.tan{background:linear-gradient(160deg,#e8cb9c,#dbb77f);color:#3d2a12}
 .svc.tan .icon-badge{background:#fffdf4;color:#7a5230}
 .svc.tan p,.svc.tan li{color:#5d4a2c}
+.svc.gold{background:linear-gradient(160deg,#b98a1d,#8a6410);color:#fff8dc}
+.svc.gold .icon-badge{background:#fffdf4;color:#8a6410}
+.svc.gold p,.svc.gold li{color:#f3e6b8}
 .svc .tag{align-self:flex-start;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;background:rgba(255,253,244,.18);color:inherit;margin-bottom:14px;letter-spacing:.03em}
 .svc h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
 .svc p{font-size:14.5px;margin:0 0 16px}
@@ -151,7 +155,8 @@ section{padding:64px 0}
 .choice-1 .verdict{background:var(--bg);color:var(--muted)}
 .choice-2 .verdict{background:rgba(255,253,244,.12);color:#f3e9c8}
 /* harga */
-.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+@media(max-width:1150px){.pricing{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.pricing{grid-template-columns:1fr}}
 .pack{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;position:relative}
 .pack.pop{background:linear-gradient(165deg,#fdf6dd,#fffdf4);border:2px solid var(--brown);box-shadow:var(--shadow)}
@@ -242,7 +247,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
     <div>
       <span class="pill"><i></i> Melayani UMKM, toko, sekolah, klinik &amp; kreator — dari Serang, Banten untuk seluruh Indonesia</span>
       <h1>Usaha kamu pantas punya website yang <em>bikin pelanggan percaya</em> — dan <span>langsung order.</span></h1>
-      <p class="lead">Aku bantu buatkan landing page, website usaha, sampai aplikasi sederhana yang cepat, rapi di HP, dan terhubung langsung ke WhatsApp. Tanpa ribet teknis — kamu fokus jualan, websitenya aku yang urus sampai online.</p>
+      <p class="lead">Aku bantu buatkan landing page, website usaha, company profile, sampai aplikasi sederhana yang cepat, rapi di HP, dan terhubung langsung ke WhatsApp. Tanpa ribet teknis — kamu fokus jualan, websitenya aku yang urus sampai online.</p>
       <div class="hero-ctas">
         <a class="btn btn-cream" href="https://wa.me/6281212920431?text=Halo%20Budi%2C%20saya%20mau%20dibuatkan%20website%20untuk%20usaha%20saya" target="_blank" rel="noopener">Mulai Konsultasi Gratis →</a>
         <a class="btn btn-outline" href="#harga">Lihat Paket &amp; Harga</a>
@@ -313,6 +318,19 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
         </ul>
         <div class="price"><small>Mulai dari</small><strong>Rp1,5 juta</strong> <span>/ website</span></div>
       </article>
+      <article class="svc gold">
+        <div class="icon-badge">✦</div>
+        <span class="tag">UNTUK PERUSAHAAN • 5–8 HALAMAN</span>
+        <h3>Company Profile</h3>
+        <p>Website profil perusahaan yang kredibel: tentang kami, layanan, portofolio, tim, sampai kontak — lengkap dengan domain &amp; hosting tahun pertama.</p>
+        <ul>
+          <li>5–8 halaman: profil, layanan &amp; portofolio</li>
+          <li>Desain profesional sesuai brand</li>
+          <li>Panel admin &amp; SEO dasar</li>
+          <li>Gratis domain .com + hosting 1 tahun</li>
+        </ul>
+        <div class="price"><small>Mulai dari</small><strong>Rp3,5 juta</strong> <span>/ website</span></div>
+      </article>
       <article class="svc tan">
         <div class="icon-badge">✿</div>
         <span class="tag">CUSTOM • SESUAI ALUR KERJA</span>
@@ -330,11 +348,11 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
 
     <div style="margin-top:36px">
       <table class="compare">
-        <thead><tr><th></th><th>Landing Page</th><th>Website</th><th>Aplikasi</th></tr></thead>
+        <thead><tr><th></th><th>Landing Page</th><th>Website</th><th>Company Profile</th><th>Aplikasi</th></tr></thead>
         <tbody>
-          <tr><td>Cocok untuk</td><td>Iklan &amp; 1 produk/jasa</td><td>Profil usaha &amp; katalog lengkap</td><td>Operasional harian usaha</td></tr>
-          <tr><td>Jumlah halaman</td><td>1 halaman fokus</td><td>Banyak halaman</td><td>Sesuai fitur</td></tr>
-          <tr><td>Waktu buat</td><td>1–3 hari</td><td>5–14 hari</td><td>2–6 minggu*</td></tr>
+          <tr><td>Cocok untuk</td><td>Iklan &amp; 1 produk/jasa</td><td>Profil usaha &amp; katalog lengkap</td><td>Profil perusahaan &amp; kredibilitas</td><td>Operasional harian usaha</td></tr>
+          <tr><td>Jumlah halaman</td><td>1 halaman fokus</td><td>Banyak halaman</td><td>5–8 halaman</td><td>Sesuai fitur</td></tr>
+          <tr><td>Waktu buat</td><td>1–3 hari</td><td>5–14 hari</td><td>1–2 minggu</td><td>2–6 minggu*</td></tr>
         </tbody>
       </table>
       <p style="color:var(--muted);font-size:13px;margin:10px 2px 0">*Estimasi aplikasi tergantung kerumitan fitur — akan dijelaskan di awal sebelum mulai.</p>
@@ -458,6 +476,19 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
         </ul>
         <button class="btn btn-brown pack-btn" type="button">Pilih Paket Ini</button>
       </article>
+      <article class="pack" data-pack="Company Profile">
+        <h3>Company Profile</h3><p class="desc">Profil perusahaan 5–8 halaman, siap tampil kredibel.</p>
+        <div class="amount">Rp3,5<small> juta</small></div>
+        <ul>
+          <li>5–8 halaman (profil, layanan, portofolio)</li>
+          <li>Desain profesional sesuai brand</li>
+          <li>Panel admin &amp; SEO dasar</li>
+          <li>Gratis domain .com + hosting 1 tahun</li>
+          <li>Form kontak &amp; Google Maps</li>
+          <li>Revisi minor selama pengerjaan</li>
+        </ul>
+        <button class="btn btn-ghost pack-btn" type="button">Pilih Paket Ini</button>
+      </article>
       <article class="pack" data-pack="Aplikasi / Sistem Custom">
         <h3>Aplikasi / Custom</h3><p class="desc">Kasir, booking, stok, atau chatbot WhatsApp.</p>
         <div class="amount">Rp5<small> juta+</small></div>
@@ -472,7 +503,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
         <button class="btn btn-ghost pack-btn" type="button">Diskusikan Dulu</button>
       </article>
     </div>
-    <div class="note"><b>Soal domain &amp; hosting:</b> itu biaya tahunan terpisah agar websitemu punya alamat sendiri (mis. <i>tokousahamu.id</i>) dan bisa dibuka 24 jam — kisaran domain Rp25 ribu–Rp260 ribu/tahun dan hosting mulai Rp15 ribu–Rp35 ribu/bulan, tergantung pilihan. Di <b>Paket 2 Terima Beres (Rp1.250.000)</b> biaya ini sudah termasuk untuk tahun pertama (domain .com + hosting 1 tahun), jadi kamu tidak bayar apa-apa lagi di awal. <b>Perawatan opsional:</b> Rp200–500 ribu/bulan untuk ganti harga, foto, dan perbaikan kecil.</div>
+    <div class="note"><b>Soal domain &amp; hosting:</b> itu biaya tahunan terpisah agar websitemu punya alamat sendiri (mis. <i>tokousahamu.id</i>) dan bisa dibuka 24 jam — kisaran domain Rp25 ribu–Rp260 ribu/tahun dan hosting mulai Rp15 ribu–Rp35 ribu/bulan, tergantung pilihan. Di <b>Paket 2 Terima Beres (Rp1.250.000)</b> biaya ini sudah termasuk untuk tahun pertama (domain .com + hosting 1 tahun), jadi kamu tidak bayar apa-apa lagi di awal. Paket <b>Company Profile (Rp3.500.000)</b> juga sudah termasuk domain .com + hosting 1 tahun. <b>Perawatan opsional:</b> Rp200–500 ribu/bulan untuk ganti harga, foto, dan perbaikan kecil.</div>
     <p id="pack-status" style="text-align:center;color:var(--muted);font-size:14px;margin:18px 0 0;min-height:22px"></p>
     <div style="text-align:center;margin-top:8px"><a id="pack-wa" class="btn btn-wa" href="https://wa.me/6281212920431?text=Halo%20Budi%2C%20saya%20mau%20konsultasi%20pembuatan%20website" target="_blank" rel="noopener">💬 Konsultasi via WhatsApp</a></div>
   </div>
@@ -497,7 +528,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
     <div class="sec-head">
       <div class="label">Formulir Pemesanan</div>
       <h2>Formulir Pemesanan — Isi Dulu, Baru Kami Kerjakan</h2>
-      <p>Formulir ini untuk pemesanan <b>landing page, website usaha, maupun aplikasi</b>. Isi brief di bawah ini selengkap yang kamu bisa — kalau kamu memilih Aplikasi, akan muncul pertanyaan khusus aplikasi (platform, fitur, login, dan pembayaran). Begitu tombol <b>Kirim via WhatsApp</b> ditekan, semua jawabanmu dirangkai jadi satu pesan rapi dan terkirim ke WhatsApp Admin Budi Jaing (0812-1292-0431) — tidak perlu mengetik ulang.</p>
+      <p>Formulir ini untuk pemesanan <b>landing page, website usaha, company profile, maupun aplikasi</b>. Isi brief di bawah ini selengkap yang kamu bisa — kalau kamu memilih Aplikasi, akan muncul pertanyaan khusus aplikasi (platform, fitur, login, dan pembayaran). Begitu tombol <b>Kirim via WhatsApp</b> ditekan, semua jawabanmu dirangkai jadi satu pesan rapi dan terkirim ke WhatsApp Admin Budi Jaing (0812-1292-0431) — tidak perlu mengetik ulang.</p>
     </div>
 
     <form id="brief-form" class="brief-form" novalidate>
@@ -540,6 +571,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
           <select id="f-jenis" name="jenis">
             <option value="Landing Page">Landing Page</option>
             <option value="Website Usaha">Website Usaha</option>
+            <option value="Company Profile">Company Profile</option>
             <option value="Aplikasi Custom">Aplikasi</option>
             <option value="Belum tahu — minta saran">Belum tahu — minta saran</option>
           </select>
@@ -550,6 +582,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
             <option value="Paket 1 — Pembuatan Saja (Rp750.000)">Paket 1 — Pembuatan Saja (Rp750.000)</option>
             <option value="Paket 2 — Terima Beres (Rp1.250.000, termasuk domain .com + hosting 1 tahun)">Paket 2 — Terima Beres (Rp1.250.000)</option>
             <option value="Paket Website Usaha (Rp1,5 juta)">Paket Website Usaha (Rp1,5 juta)</option>
+            <option value="Paket Company Profile (Rp3,5 juta, termasuk domain .com + hosting 1 tahun)">Paket Company Profile (Rp3,5 juta)</option>
             <option value="Paket Aplikasi / Custom (mulai Rp5 juta)">Paket Aplikasi / Custom (mulai Rp5 juta)</option>
             <option value="Belum memutuskan — konsultasi dulu">Belum memutuskan — konsultasi dulu</option>
           </select>
@@ -677,7 +710,7 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
       <details><summary>Bedanya landing page dan website biasa apa?</summary><p>Landing page cuma 1 halaman dengan 1 tujuan — misalnya bikin pengunjung langsung beli atau chat. Website biasa punya banyak halaman (beranda, galeri, tentang, kontak) untuk profil usaha yang lengkap. Untuk iklan, landing page biasanya lebih efektif; untuk kredibilitas usaha, website lengkap lebih cocok.</p></details>
       <details><summary>Bedanya Paket 1 dan Paket 2 apa?</summary><p>Paket 1 (Rp750.000) hanya biaya pembuatan landing page-nya saja — domain &amp; hosting kamu bayar sendiri secara terpisah. Paket 2 Terima Beres (Rp1.250.000) sudah termasuk pembuatan + domain .com + hosting 1 tahun, jadi kamu tinggal terima website yang sudah online tanpa urus teknis apa pun.</p></details>
       <details><summary>Apakah saya harus beli domain dan hosting sendiri?</summary><p>Hanya kalau kamu pilih Paket 1. Kalau mau alamat sendiri seperti <i>tokousahamu.id</i>, domain dan hosting itu berbayar tahunan/bulanan ke penyedia seperti Niagahoster, Rumahweb, atau IDCloudHost — aku bantu pilihkan dan pandu prosesnya. Kalau tidak mau repot, pilih Paket 2 Terima Beres (Rp1.250.000) yang sudah termasuk domain .com dan hosting 1 tahun.</p></details>
-      <details><summary>Berapa lama pengerjaannya?</summary><p>Landing page sederhana 1–3 hari, website usaha 5–14 hari, aplikasi custom 2–6 minggu tergantung fitur. Estimasi pasti akan disampaikan sebelum mulai.</p></details>
+      <details><summary>Berapa lama pengerjaannya?</summary><p>Landing page sederhana 1–3 hari, website usaha 5–14 hari, company profile 1–2 minggu, aplikasi custom 2–6 minggu tergantung fitur. Estimasi pasti akan disampaikan sebelum mulai.</p></details>
       <details><summary>Saya belum punya foto, teks, dan logo — bisa dibantu?</summary><p>Bisa. Kamu cukup ceritakan usahamu, nanti teksnya dibantu susun dan tampilannya diatur agar tetap terlihat profesional. Kalau ada foto produk dari HP saja juga sudah cukup untuk mulai.</p></details>
       <details><summary>Bagaimana cara bayarnya?</summary><p>Pembayaran dan tahapannya akan disepakati di awal via WhatsApp sebelum pengerjaan dimulai, supaya sama-sama jelas dan aman.</p></details>
       <details><summary>Setelah jadi, kalau mau ganti harga atau foto bagaimana?</summary><p>Bisa minta bantuan lewat paket perawatan bulanan (Rp200–500 ribu/bulan), atau untuk perubahan kecil sesekali, tanyakan dulu saja via WhatsApp.</p></details>
@@ -742,7 +775,8 @@ footer{padding:28px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
   var packMap={
     'Landing Page Hemat':{jenis:0,paket:0},
     'Website Usaha':{jenis:1,paket:2},
-    'Aplikasi / Sistem Custom':{jenis:2,paket:3}
+    'Company Profile':{jenis:2,paket:3},
+    'Aplikasi / Sistem Custom':{jenis:3,paket:4}
   };
   document.querySelectorAll('.pack-btn').forEach(function(btn){
     btn.addEventListener('click',function(){
